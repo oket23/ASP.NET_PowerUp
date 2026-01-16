@@ -1,4 +1,5 @@
 ﻿using PowerUp.Domain.Enums;
+using PowerUp.Domain.Enums.User;
 using PowerUp.Domain.Models.Base;
 
 namespace PowerUp.Domain.Models.Users;
@@ -10,6 +11,6 @@ public class User : BaseEntity
     public required string PasswordHash { get; set; }
     public required string NickName { get; set; }
     public required DateTime DateOfBirth { get; set; }
-
+    public required UserGender  Gender { get; set; }
     public UserRole Role { get; set; }
 }

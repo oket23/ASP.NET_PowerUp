@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using PowerUp.Application.Services.Auth;
 using PowerUp.Application.Services.Auth.Jwt;
+using PowerUp.Application.Services.Users;
 using PowerUp.Domain.Abstarctions;
 using PowerUp.Domain.Abstarctions.Repositories;
 using PowerUp.Infrastructure;
@@ -18,6 +19,7 @@ public static class DependencyInjection
         services.AddDbContext<PowerUpContext>(options => options.UseInMemoryDatabase("TestPowerUpDB"));
         services.AddScoped<IUnitOfWork>(s => s.GetRequiredService<PowerUpContext>());
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<UserService>();
         
         services.AddTransient<IJwtGenerator, JwtGenerator>();
         services.AddScoped<AuthService>();

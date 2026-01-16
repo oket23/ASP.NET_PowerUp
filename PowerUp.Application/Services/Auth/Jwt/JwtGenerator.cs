@@ -3,6 +3,8 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
+using PowerUp.Domain.Enums;
+using PowerUp.Domain.Enums.User;
 
 namespace PowerUp.Application.Services.Auth.Jwt;
 
@@ -15,23 +17,20 @@ public class JwtGenerator : IJwtGenerator
         _configuration = configuration;
     }
 
-    public string GenerateToken(string email)
+    public string GenerateToken(string email, UserRole role)
     {
-        //генеруємо підпис
         var secretKey = _configuration["Jwt:SecretKey"] ?? throw new ArgumentNullException("SecretKey");
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-        //публічні дані
+        
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, "123"),
             new Claim(JwtRegisteredClaimNames.Email, email),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new Claim(ClaimTypes.Role, "User") 
+            new Claim(ClaimTypes.Role, role.ToString()) 
         };
-
-        //створюємо сам токен на основі підписа
+        
         var token = new JwtSecurityToken(
             issuer: "http://localhost",
             audience: "http://localhost",

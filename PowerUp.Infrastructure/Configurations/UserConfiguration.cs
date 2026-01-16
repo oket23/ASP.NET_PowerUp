@@ -11,5 +11,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasKey(x => x.Id);
 
         builder.HasIndex(u => u.Email).IsUnique();
+        
+        builder.HasQueryFilter(t => !t.DeletedAt.HasValue);
     }
 }

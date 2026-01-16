@@ -2,6 +2,7 @@
 using PowerUp.Domain.Abstarctions;
 using PowerUp.Domain.Abstarctions.Repositories;
 using PowerUp.Domain.Enums;
+using PowerUp.Domain.Enums.User;
 using PowerUp.Domain.Models.Users;
 using PowerUp.Shared.Hash;
 
@@ -36,14 +37,19 @@ public class AuthService
         
         return new AuthResponse
         {
-            Token = _generator.GenerateToken(request.Email),
+            Token = _generator.GenerateToken(request.Email, user.Role),
             User = user
         };
     }
 
     public async Task<AuthResponse> Register(RegisterUserRequest request, CancellationToken cancellationToken)
     {
-        // validation
+        var isEmailExist = await _userRepository.IsEmailExist(request.Email, cancellationToken);
+        
+        if (isEmailExist)
+        {
+            throw new ArgumentException($"User with email {request.Email} already exists");
+        }
 
         var user = new User
         {
@@ -52,6 +58,7 @@ public class AuthService
             DateOfBirth = request.DateOfBirth,
             NickName = request.NickName,
             CreatedAt = DateTime.UtcNow,
+            Gender = request.Gender,
             Role = UserRole.User
         };
         
@@ -61,7 +68,7 @@ public class AuthService
         
         return new AuthResponse
         {
-            Token = _generator.GenerateToken(request.Email),
+            Token = _generator.GenerateToken(request.Email, UserRole.User),
             User = user
         };
     }

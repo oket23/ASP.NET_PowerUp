@@ -1,9 +1,6 @@
 ﻿namespace PowerUp.Domain.Requests.Trainings;
 
-public class TrainingsRequest
+public class TrainingsRequest : PaginationBase
 {
     public string? SearchField { get; set; }
-
-    public int Limit { get; set; }
-    public int Offset { get; set; }
 }
